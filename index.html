@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星火接单台 - 公共接单网页</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="sprite">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.8 9-7 9 7v9a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 19.8z"/><path d="M9 21.4v-7h6v7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M10 6V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"/><path d="M3 7h18v12H3z"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+  </svg>
+
+  <main class="app-shell" aria-label="星火接单台公共接单网页">
+    <section class="phone">
+      <header class="topbar">
+        <div>
+          <p class="kicker">管院科协 · 外部服务接单公共页</p>
+          <h1>星火接单台</h1>
+        </div>
+        <button class="icon-button" id="resetDemo" type="button" aria-label="重置演示数据" title="重置演示数据">
+          <svg><use href="#i-clock"></use></svg>
+        </button>
+      </header>
+
+      <section class="overview" aria-label="经营概览">
+        <div class="metric">
+          <span>待评估</span>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="metric">
+          <span>进行中</span>
+          <strong id="statDoing">0</strong>
+        </div>
+        <div class="metric">
+          <span>本月收入</span>
+          <strong id="statRevenue">0</strong>
+        </div>
+        <div class="metric accent">
+          <span>公益反哺</span>
+          <strong id="statReturn">0</strong>
+        </div>
+      </section>
+
+      <section class="mode-switch" aria-label="使用身份">
+        <button class="seg active" data-mode="client" type="button">客户下单</button>
+        <button class="seg" data-mode="team" type="button">内部接单</button>
+      </section>
+
+      <section class="content">
+        <article class="view active" id="view-home">
+          <section class="band brand-band">
+            <div>
+              <span class="pill">学生免费 · 外部付费 · 收益反哺</span>
+              <h2>面向校友企业、周边商户和公益项目方的轻量服务接单平台</h2>
+              <p>外部客户可在线提交海报推文、PPT美化、校园快调、Excel看板、短视频和活动执行需求；项目组按合规审核、报价排期、交付验收和公开台账完成闭环。</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">
+              <h3>可接服务</h3>
+              <button class="text-button" data-jump="order" type="button">立即下单</button>
+            </div>
+            <div class="service-grid" id="serviceGrid"></div>
+          </section>
+
+          <section class="guard-strip">
+            <div class="guard-item">
+              <svg><use href="#i-shield"></use></svg>
+              <span>不承诺进校园推广</span>
+            </div>
+            <div class="guard-item">
+              <svg><use href="#i-shield"></use></svg>
+              <span>不收集学生隐私</span>
+            </div>
+            <div class="guard-item">
+              <svg><use href="#i-shield"></use></svg>
+              <span>不以社团名义私账收款</span>
+            </div>
+          </section>
+        </article>
+
+        <article class="view" id="view-order">
+          <form class="panel order-form" id="orderForm">
+            <div class="section-title">
+              <h3>提交需求</h3>
+              <span class="mini-tag" id="modeLabel">客户视图</span>
+            </div>
+
+            <label>
+              <span>服务类型</span>
+              <select name="service" id="serviceSelect"></select>
+            </label>
+
+            <label>
+              <span>客户类型</span>
+              <select name="customerType">
+                <option>校园周边商户</option>
+                <option>校友企业</option>
+                <option>社区组织</option>
+                <option>企业公益项目方</option>
+                <option>其他外部客户</option>
+              </select>
+            </label>
+
+            <label>
+              <span>需求标题</span>
+              <input name="title" maxlength="24" placeholder="例如：门店暑期活动海报" required>
+            </label>
+
+            <label>
+              <span>联系人</span>
+              <input name="contact" maxlength="18" placeholder="姓名 / 微信 / 手机" required>
+            </label>
+
+            <div class="form-row">
+              <label>
+                <span>期望交付</span>
+                <input name="deadline" type="date" required>
+              </label>
+              <label>
+                <span>预算上限</span>
+                <input name="budget" type="number" min="80" step="10" placeholder="元" required>
+              </label>
+            </div>
+
+            <label>
+              <span>需求说明</span>
+              <textarea name="detail" rows="4" maxlength="160" placeholder="写明用途、尺寸、资料、修改次数、是否需要数据分析等" required></textarea>
+            </label>
+
+            <fieldset>
+              <legend>合规确认</legend>
+              <label class="checkline"><input type="checkbox" name="safeCampus" required> 不要求进入校内活动做商业露出</label>
+              <label class="checkline"><input type="checkbox" name="safePrivacy" required> 不要求收集学号、手机号等个人信息</label>
+              <label class="checkline"><input type="checkbox" name="safeLedger" required> 接受项目备案、验收和收益反哺记录</label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">
+              <svg><use href="#i-send"></use></svg>
+              提交接单评估
+            </button>
+          </form>
+        </article>
+
+        <article class="view" id="view-orders">
+          <section class="panel">
+            <div class="section-title">
+              <h3>订单看板</h3>
+              <select id="statusFilter" aria-label="订单状态筛选">
+                <option value="all">全部</option>
+                <option value="待评估">待评估</option>
+                <option value="待合规审核">待合规审核</option>
+                <option value="进行中">进行中</option>
+                <option value="待验收">待验收</option>
+                <option value="已入账">已入账</option>
+              </select>
+            </div>
+            <div class="order-list" id="orderList"></div>
+          </section>
+        </article>
+
+        <article class="view" id="view-ledger">
+          <section class="ledger-head">
+            <div>
+              <span>公开台账</span>
+              <strong id="ledgerRevenue">0元</strong>
+            </div>
+            <div>
+              <span>反哺比例</span>
+              <strong>40%</strong>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">
+              <h3>入账记录</h3>
+              <span class="mini-tag">仅展示统计，不展示隐私</span>
+            </div>
+            <div class="ledger-list" id="ledgerList"></div>
+          </section>
+
+          <section class="panel compact">
+            <h3>反哺用途</h3>
+            <div class="use-list">
+              <span>公益课物料</span>
+              <span>竞赛训练奖品</span>
+              <span>公共设备维护</span>
+              <span>优秀案例展示</span>
+            </div>
+          </section>
+        </article>
+
+        <article class="view" id="view-profile">
+          <section class="panel">
+            <div class="section-title">
+              <h3>接单SOP</h3>
+              <span class="mini-tag">试运营版</span>
+            </div>
+            <ol class="sop">
+              <li>需求进入待评估，确认服务对象和交付范围。</li>
+              <li>通过合规审核后报价排期，指定项目负责人。</li>
+              <li>交付过程使用云文档留痕，修改次数按报价单执行。</li>
+              <li>验收后入账，按比例反哺院内公益服务。</li>
+            </ol>
+          </section>
+
+          <section class="panel">
+            <h3>团队分工</h3>
+            <div class="team-list">
+              <div><strong>外联组</strong><span>客户沟通、报价确认</span></div>
+              <div><strong>网技组</strong><span>表单、数据、Excel看板</span></div>
+              <div><strong>E宣组</strong><span>海报、推文、短视频</span></div>
+              <div><strong>审核人</strong><span>红线判断、验收备案</span></div>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <nav class="tabbar" aria-label="底部导航">
+        <button class="tab active" data-view="home" type="button"><svg><use href="#i-home"></use></svg><span>首页</span></button>
+        <button class="tab" data-view="order" type="button"><svg><use href="#i-plus"></use></svg><span>下单</span></button>
+        <button class="tab" data-view="orders" type="button"><svg><use href="#i-list"></use></svg><span>订单</span></button>
+        <button class="tab" data-view="ledger" type="button"><svg><use href="#i-ledger"></use></svg><span>台账</span></button>
+        <button class="tab" data-view="profile" type="button"><svg><use href="#i-user"></use></svg><span>我的</span></button>
+      </nav>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
